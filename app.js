@@ -916,4 +916,4 @@ window.setTimeout(() => {
   const splashScreen = document.getElementById("splashScreen");
   splashScreen.classList.add("is-hidden");
   splashScreen.setAttribute("aria-hidden", "true");
-}, 1700);
+}, 4000);
