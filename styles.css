@@ -21,13 +21,20 @@ body { margin: 0; font-family: "DM Sans", sans-serif; background: #e8efeb; color
 button, input, select { font: inherit; }
 button { cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid rgba(47,128,100,.32); outline-offset:2px; }
-.splash-screen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; overflow:hidden; background:#1b2b45; opacity:1; visibility:visible; transition:opacity .5s ease, visibility .5s ease; }
+.splash-screen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 45%, #254c43 0%, #1b2b45 56%, #142238 100%); opacity:1; visibility:visible; transition:opacity .5s ease, visibility .5s ease; }
+.splash-screen::before { content:""; position:absolute; width:min(72vw, 560px); aspect-ratio:1; border:1px solid rgba(255,255,255,.07); border-radius:50%; box-shadow:0 0 0 28px rgba(255,255,255,.018), 0 0 0 64px rgba(255,255,255,.014); }
 .splash-screen.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
-.splash-logo { display:block; width:min(82vw, 390px); aspect-ratio:1; object-fit:contain; animation:splash-logo-arrive .95s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes splash-logo-arrive { from { opacity:0; transform:scale(.82); } to { opacity:1; transform:scale(1); } }
+.splash-content { position:relative; isolation:isolate; text-align:center; padding:32px 24px; animation:splash-content-arrive .8s cubic-bezier(.2,.8,.2,1) both; }
+.splash-content::before { content:""; position:absolute; z-index:-1; inset:-45px -90px; background:radial-gradient(ellipse, rgba(72,153,119,.18), transparent 68%); pointer-events:none; }
+.splash-title { margin:0; color:#fff; font:800 clamp(42px, 10vw, 66px) "Manrope", sans-serif; letter-spacing:5px; }
+.splash-tagline { margin:8px 0 0; color:rgba(255,255,255,.78); font-size:clamp(13px, 3vw, 16px); letter-spacing:.4px; }
+.splash-powered { margin:26px 0 0; color:rgba(255,255,255,.62); font-size:11px; letter-spacing:1px; }
+.splash-powered::before { content:""; display:block; width:38px; height:2px; margin:0 auto 17px; border-radius:2px; background:#b9dd6e; }
+.splash-powered strong { color:#b9dd6e; font-weight:700; }
+@keyframes splash-content-arrive { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   .splash-screen { transition-duration:.01ms; }
-  .splash-logo { animation:none; }
+  .splash-content { animation:none; }
 }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: 250px; background: #fbfcfb; border: 1px solid var(--line); border-radius: 0 18px 18px 0; display: flex; flex-direction: column; z-index: 42; box-shadow: 8px 0 28px rgba(35, 70, 55, .07); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
 .sidebar.open { transform: translateX(0); }
