@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>PRUDO — Your Money. Your Control.</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading PRUDO">
+    <img class="splash-logo" src="assets/prudo-logo.jpg" alt="PRUDO">
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="App menu">
+    <button type="button" class="brand" id="aboutButton" aria-label="About PRUDO">
+      <div class="brand-mark">P</div>
+      <div>
+        <strong>PRUDO</strong>
+        <span>Your Money. Your Control.</span>
+      </div>
+    </button>
+
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+      <button class="nav-item" data-view="accounts"><span class="nav-icon">▦</span><span>Accounts</span></button>
+      <button class="nav-item" data-view="income"><span class="nav-icon">↗</span><span>Income</span></button>
+      <button class="nav-item" data-view="expenses"><span class="nav-icon">↘</span><span>Expenses</span></button>
+      <button class="nav-item" data-view="budget"><span class="nav-icon">◫</span><span>Budget</span></button>
+      <button class="nav-item" data-view="savings"><span class="nav-icon">◎</span><span>Savings & Goals</span></button>
+      <button class="nav-item" data-view="daily"><span class="nav-icon">◷</span><span>Daily Tracker</span></button>
+      <button class="nav-item" data-view="payday"><span class="nav-icon">▣</span><span>Payday</span></button>
+      <button class="nav-item" data-view="borrow"><span class="nav-icon">⇄</span><span>Borrow & Lend</span></button>
+      <button class="nav-item" data-view="transactions"><span class="nav-icon">≡</span><span>Transactions</span></button>
+      <button class="nav-item" data-view="calendar"><span class="nav-icon">□</span><span>Calendar</span></button>
+      <button class="nav-item" data-view="reports"><span class="nav-icon">⌁</span><span>Reports</span></button>
+      <button class="nav-item" data-view="reminders"><span class="nav-icon">♢</span><span>Reminders</span><b class="nav-badge">0</b></button>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="profile">
+        <div class="avatar" aria-label="User avatar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm0 2c-4.1 0-7.5 2.1-7.5 4.7V21h15v-2.3c0-2.6-3.4-4.7-7.5-4.7Z"/></svg>
+        </div>
+        <div><strong>My Finances</strong><span>Personal workspace</span></div>
+        <button class="icon-btn" aria-label="More options">•••</button>
+      </div>
+      <p class="powered">powered by <a href="https://linktr.ee/oxidondesigners" target="_blank" rel="noopener noreferrer">OXIDON-DESIGNERS</a></p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div>
+        <p class="eyebrow">PRUDO</p>
+        <h1 id="pageTitle">Financial Overview</h1>
+      </div>
+      <div class="top-actions">
+        <button class="month-picker" id="monthPicker" aria-label="Open calendar">▣</button>
+        <button class="icon-btn notification" aria-label="Notifications">♢<span></span></button>
+        <button class="primary-btn" id="quickAdd" aria-label="Add transaction">＋ Add transaction</button>
+      </div>
+    </header>
+
+    <section id="appContent"></section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><p class="eyebrow">NEW ENTRY</p><h2 id="modalTitle">Add transaction</h2></div>
+        <button class="icon-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+        <button type="submit" class="primary-btn" form="editorForm">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

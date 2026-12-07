@@ -1,0 +1,10 @@
+{
+  "name": "PRUDO - Your Money. Your Control.",
+  "short_name": "PRUDO",
+  "description": "Personal finance management",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#1c5a45",
+  "orientation": "portrait-primary"
+}
